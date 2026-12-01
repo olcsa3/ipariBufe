@@ -52,12 +52,27 @@ export default function Kinalat() {
   const [mennyisegek, setMennyisegek] = useState([]);
 
   const handleSubmit = (e) => {
-    e?.preventDefault();
-    Swal.fire({
-      title: "Siker!",
-      text: "asd"
-    });
-  };
+      e?.preventDefault();
+
+      const vanKivalasztottTermek = Object.values(mennyisegek).some(
+        (db) => db > 0
+      );
+
+      if (!vanKivalasztottTermek) {
+        Swal.fire({
+          icon: "warning",
+          title: "Üres a kosár",
+          text: "Nincs semmi a kosaradban!",
+        });
+        return;
+      }
+
+      Swal.fire({
+        icon: "success",
+        title: "Siker!",
+        text: "Rendelés leadva!",
+      });
+    };
 
   const modosit = (id, valtozas) => {
     setMennyisegek((elozo) => {
