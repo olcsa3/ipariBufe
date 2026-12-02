@@ -92,7 +92,6 @@ export default function Regisztracio(){
                 setEmail('');
                 setPassword('');
                 setMatchPassword('');
-                //console.log("Sikeres regisztráció! Beküldött adatok:", {firstName, surname, email, password});
                 setDisabled(true)
                 setTimeout(() => {
                     window.location.href = "/";

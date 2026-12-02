@@ -5,8 +5,6 @@ import "./Fooldal.css";
 export default function Fooldal() {
     return (
         <div className="fooldal">
-
-            {/* HERO RÉSZ */}
             <section className="hero-section">
                 <Container>
                     <Row className="align-items-center">
@@ -38,7 +36,6 @@ export default function Fooldal() {
                 </Container>
             </section>
 
-            {/* AZ OLDAL CÉLJA */}
             <section className="purpose-section">
                 <Container>
                     <div className="section-heading">
@@ -62,7 +59,6 @@ export default function Fooldal() {
                 </Container>
             </section>
 
-            {/* HASZNÁLAT */}
             <section className="steps-section">
                 <Container>
                     <div className="section-heading">
@@ -120,17 +116,6 @@ export default function Fooldal() {
                     </Row>
                 </Container>
             </section>
-
-            {/* ALSÓ RÉSZ */}
-            <section className="cta-section">
-                <Container>
-                    <div className="cta-box">
-                        <h2>Na, mit ennél ma? 😋</h2>
-
-                    </div>
-                </Container>
-            </section>
-
         </div>
     );
 }
