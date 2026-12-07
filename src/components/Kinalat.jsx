@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Container, Button, Offcanvas, Badge } from "react-bootstrap";
 import styles from "./Kinalat.module.css";
 import Swal from "sweetalert2";
@@ -51,6 +51,34 @@ const TERMEKEK = [
 export default function Kinalat() {
   const [mennyisegek, setMennyisegek] = useState({});
   const [kosarNyitva, setKosarNyitva] = useState(false);
+
+  const kosarGombRef = useRef(null);
+
+  useEffect(() => {
+    const frissitPozicio = () => {
+      const gomb = kosarGombRef.current;
+      const footer = document.querySelector("footer, [class*='footer' i]");
+      if (!gomb || !footer) return;
+
+      const footerTop = footer.getBoundingClientRect().top;
+      const ablakMagassag = window.innerHeight;
+
+      if (footerTop < ablakMagassag) {
+        gomb.style.bottom = `${ablakMagassag - footerTop + 28}px`;
+      } else {
+        gomb.style.bottom = "28px";
+      }
+    };
+
+    frissitPozicio();
+    window.addEventListener("scroll", frissitPozicio, { passive: true });
+    window.addEventListener("resize", frissitPozicio);
+
+    return () => {
+      window.removeEventListener("scroll", frissitPozicio);
+      window.removeEventListener("resize", frissitPozicio);
+    };
+  });
 
   const kosarElemek = TERMEKEK.filter(
     (termek) => (mennyisegek[termek.id] ?? 0) > 0
@@ -157,6 +185,7 @@ export default function Kinalat() {
       
       {/* Kosár */}
       <button
+        ref={kosarGombRef}
         type="button"
         className={styles.kosarLebegoGomb}
         onClick={() => setKosarNyitva(true)}
@@ -209,7 +238,7 @@ export default function Kinalat() {
                       <div className={styles.kosarAr}>
                         {item.reszosszeg.toLocaleString("hu-HU")} Ft
                       </div>
-                      
+
                     </div>
 
                     <div className={styles.kosarVezerlok}>
