@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Container, Button } from "react-bootstrap";
+import { Container, Button, Offcanvas, Badge } from "react-bootstrap";
 import styles from "./Kinalat.module.css";
 import Swal from "sweetalert2";
 
@@ -49,30 +49,44 @@ const TERMEKEK = [
 ];
 
 export default function Kinalat() {
-  const [mennyisegek, setMennyisegek] = useState([]);
+  const [mennyisegek, setMennyisegek] = useState({});
+  const [kosarNyitva, setKosarNyitva] = useState(false);
+
+  const kosarElemek = TERMEKEK.filter(
+    (termek) => (mennyisegek[termek.id] ?? 0) > 0
+  ).map((termek) => {
+    const db = mennyisegek[termek.id];
+    return {
+      ...termek,
+      db,
+      reszosszeg: db * termek.ar,
+    };
+  });
+
+  const osszesDarab = kosarElemek.reduce((sum, item) => sum + item.db, 0);
+  const vegosszeg = kosarElemek.reduce((sum, item) => sum + item.reszosszeg, 0);
 
   const handleSubmit = (e) => {
-      e?.preventDefault();
+    e?.preventDefault();
 
-      const vanKivalasztottTermek = Object.values(mennyisegek).some(
-        (db) => db > 0
-      );
-
-      if (!vanKivalasztottTermek) {
-        Swal.fire({
-          icon: "warning",
-          title: "Üres a kosár",
-          text: "Nincs semmi a kosaradban!",
-        });
-        return;
-      }
-
+    if (osszesDarab === 0) {
       Swal.fire({
-        icon: "success",
-        title: "Siker!",
-        text: "Rendelés leadva!",
+        icon: "warning",
+        title: "Üres a kosár",
+        text: "Nincs semmi a kosaradban!",
       });
-    };
+      return;
+    }
+
+    setKosarNyitva(false);
+    setMennyisegek({});
+
+    Swal.fire({
+      icon: "success",
+      title: "Siker!",
+      text: `Rendelés leadva! Végösszeg: ${vegosszeg.toLocaleString("hu-HU")} Ft`,
+    });
+  };
 
   const modosit = (id, valtozas) => {
     setMennyisegek((elozo) => {
@@ -80,6 +94,10 @@ export default function Kinalat() {
       const uj = Math.min(MAX_DB, Math.max(MIN_DB, jelenlegi + valtozas));
       return { ...elozo, [id]: uj };
     });
+  };
+
+  const torolTermek = (id) => {
+    setMennyisegek((elozo) => ({ ...elozo, [id]: 0 }));
   };
 
   return (
@@ -135,14 +153,104 @@ export default function Kinalat() {
             );
           })}
         </ul>
-        <Button
-          className={styles.leadasgomb}
-          variant="outline-dark"
-          onClick={handleSubmit}
-        >
-          Rendelés leadása
-        </Button>
       </Container>
+      
+      {/* Kosár */}
+      <button
+        type="button"
+        className={styles.kosarLebegoGomb}
+        onClick={() => setKosarNyitva(true)}
+        aria-label="Kosár megnyitása"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="22"
+          height="22"
+          fill="currentColor"
+          viewBox="0 0 16 16"
+          aria-hidden="true"
+        >
+          <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5M3.102 4l1.313 7h8.17l1.313-7zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4m7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4m-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2m7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2" />
+        </svg>
+        <span>Kosár</span>
+        {osszesDarab > 0 && (
+          <Badge bg="warning" text="dark" className={styles.kosarBadge}>
+            {osszesDarab}
+          </Badge>
+        )}
+      </button>
+
+
+      {/* Kosár nyitva */}
+      <Offcanvas show={kosarNyitva} 
+      onHide={() => setKosarNyitva(false)} 
+      placement="end"
+      >
+        <Offcanvas.Header closeButton>
+          <Offcanvas.Title>Kosarad ({osszesDarab} db)</Offcanvas.Title>
+        </Offcanvas.Header>
+
+        <Offcanvas.Body className="d-flex flex-column">
+          {kosarElemek.length === 0 ? (
+            <p className="text-muted my-auto text-center">
+              A kosarad jelenleg üres. Válassz valamit a kínálatból!
+            </p>
+          ) : (
+            <>
+              <ul className={styles.kosarLista}>
+                {kosarElemek.map((item) => (
+                  <li key={item.id} className={styles.kosarSor}>
+                    
+                    <img src={item.kep} alt={item.nev} className={styles.kosarKep}/>
+
+                    <div className={styles.kosarInfo}>
+
+                      <div className={styles.kosarNev}>{item.nev}</div>
+                      <div className={styles.kosarAr}>
+                        {item.reszosszeg.toLocaleString("hu-HU")} Ft
+                      </div>
+                      
+                    </div>
+
+                    <div className={styles.kosarVezerlok}>
+                      <Button
+                        size="sm"
+                        variant="outline-dark"
+                        onClick={() => modosit(item.id, -1)}
+                      >
+                        −
+                      </Button>
+                      <span className={styles.kosarDb}>{item.db}</span>
+                      <Button size="sm" variant="outline-dark"
+                        onClick={() => modosit(item.id, 1)}
+                        disabled={item.db >= MAX_DB}
+                        >
+                        +
+                      </Button>
+                      <Button size="sm" variant="outline-danger" 
+                        onClick={() => torolTermek(item.id)}
+                        aria-label={`${item.nev} törlése`}
+                        >
+                        ×
+                      </Button>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+
+              <div className={styles.kosarOsszegzes}>
+                <div className="d-flex justify-content-between fw-bold fs-5 mb-3">
+                  <span>Végösszeg:</span>
+                  <span>{vegosszeg.toLocaleString("hu-HU")} Ft</span>
+                </div>
+                <Button variant="dark" className="w-100 py-2" onClick={handleSubmit}>
+                  Rendelés leadása
+                </Button>
+              </div>
+            </>
+          )}
+        </Offcanvas.Body>
+      </Offcanvas>
     </div>
   );
 }
