@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Gép: 127.0.0.1
--- Létrehozás ideje: 2026. Nov 27. 11:06
+-- Létrehozás ideje: 2026. Dec 09. 12:00
 -- Kiszolgáló verziója: 10.4.32-MariaDB
 -- PHP verzió: 8.2.12
 
@@ -97,27 +97,27 @@ CREATE TABLE `products` (
 --
 
 INSERT INTO `products` (`id`, `name`, `description`, `price`, `category`, `stock`, `image_url`) VALUES
-(1, 'Nagy bismarck', NULL, 880, 'Édes', 0, NULL),
-(2, 'Bismarck', NULL, 630, 'Édes', 0, NULL),
-(3, 'Isler', NULL, 680, 'Édes', 0, NULL),
-(4, 'Brownie', NULL, 880, 'Édes', 0, NULL),
-(5, 'Kókusz kocka', NULL, 680, 'Édes', 0, NULL),
-(6, 'Virslis csónak', NULL, 730, 'Húsos, sós', 0, NULL),
-(7, 'Sajtos pogácsa', NULL, 630, 'Sós', 0, NULL),
-(8, 'Molnárka', NULL, 710, 'Édes', 0, NULL),
-(9, 'Csokis croissant', NULL, 680, 'Édes', 0, NULL),
-(10, 'Sós kifli', NULL, 430, 'Sós', 0, NULL),
-(11, 'Szalámis szendvics', 'Magos zsemlében', 680, 'Húsos, sós', 0, NULL),
-(12, 'Rántott húsos szendvics', NULL, 980, 'Húsos, sós', 0, NULL),
-(13, 'Szalámis melegszendics', NULL, 780, 'Húsos, sós', 0, NULL),
-(14, 'Kakaós csiga', NULL, 680, 'Édes', 0, NULL),
-(15, 'Csokis csiga', NULL, 680, 'Édes', 0, NULL),
-(16, 'Pizzás csiga', NULL, 630, 'Sós', 0, NULL),
-(17, 'Croissant', NULL, 680, 'Édes', 0, NULL),
-(18, 'Rántott sajtos szendvics', NULL, 980, 'Sós', 0, NULL),
-(19, 'Sonkás melegszendvics', NULL, 780, 'Húsos, sós', 0, NULL),
-(20, 'Kolbászos pizzaszelet', NULL, 850, 'Húsos, sós', 0, NULL),
-(21, 'Kukoricás pizzaszelet', NULL, 750, 'Húsos, sós', 0, NULL);
+(1, 'Nagy bismarck', NULL, 880, 'Édes', 0, 'nagy_bismarck.png'),
+(2, 'Bismarck', NULL, 630, 'Édes', 0, 'bismarck.png'),
+(3, 'Isler', NULL, 680, 'Édes', 0, 'isler.png'),
+(4, 'Brownie', NULL, 880, 'Édes', 0, 'brownie.png'),
+(5, 'Kókusz kocka', NULL, 680, 'Édes', 0, 'kokuszkocka.png'),
+(6, 'Virslis csónak', NULL, 730, 'Húsos, sós', 0, 'virslis_csonak.png'),
+(7, 'Sajtos pogácsa', NULL, 630, 'Sós', 0, 'sajtos_pogacsa.png'),
+(8, 'Molnárka', NULL, 710, 'Édes', 0, 'molnarka.png'),
+(9, 'Csokis croissant', NULL, 680, 'Édes', 0, 'csokis_croissant.png'),
+(10, 'Sós kifli', NULL, 430, 'Sós', 0, 'sos_kifli.png'),
+(11, 'Szalámis szendvics', NULL, 680, 'Húsos, sós', 0, 'szalamis_szendvics.png'),
+(12, 'Rántott húsos szendvics', NULL, 980, 'Húsos, sós', 0, 'rantott_husos_szendvics.png'),
+(13, 'Szalámis melegszendvics', NULL, 780, 'Húsos, sós', 0, 'szalamis_melegszendvics.png'),
+(14, 'Kakaós csiga', NULL, 680, 'Édes', 0, 'kakaos_csiga.png'),
+(15, 'Csokis csiga', NULL, 680, 'Édes', 0, 'csokis_csiga.png'),
+(16, 'Pizzás csiga', NULL, 630, 'Sós', 0, 'pizzas_csiga.png'),
+(17, 'Croissant', NULL, 680, 'Édes', 0, 'croissant.png'),
+(18, 'Rántott sajtos szendvics', NULL, 980, 'Sós', 0, 'rantott_sajtos_szendvics.png'),
+(19, 'Sonkás melegszendvics', NULL, 780, 'Húsos, sós', 0, 'sonkas_melegszendvics.png'),
+(20, 'Kolbászos pizzaszelet', NULL, 850, 'Húsos, sós', 0, 'kolbaszos_pizzaszelet.png'),
+(21, 'Kukoricás pizzaszelet', NULL, 750, 'Húsos, sós', 0, 'kukoricas_pizzaszelet.png');
 
 -- --------------------------------------------------------
 
